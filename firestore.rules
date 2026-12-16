@@ -1,0 +1,221 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function emailMatchesAuthenticatedUser(data) {
+      return signedIn()
+        && request.auth.token.email is string
+        && data.email is string
+        && data.email == request.auth.token.email
+        && data.email.size() <= 254;
+    }
+
+    function validLearningPayload(learning) {
+      let engagement = learning.get('engagement', {});
+      return learning is map
+        && learning.size() <= 10
+        && learning.keys().hasOnly([
+          'schemaVersion',
+          'chapters',
+          'assessments',
+          'practiceScores',
+          'lessonWatchTime',
+          'activityHistory',
+          'engagement',
+          'settings'
+        ])
+        && learning.keys().hasAll([
+          'schemaVersion',
+          'chapters',
+          'assessments',
+          'practiceScores',
+          'lessonWatchTime',
+          'activityHistory',
+          'engagement',
+          'settings'
+        ])
+        && learning.schemaVersion is int
+        && learning.schemaVersion in [3, 5]
+        && learning.chapters is map
+        && learning.assessments is map
+        && learning.practiceScores is map
+        && learning.lessonWatchTime is map
+        && learning.activityHistory is list
+        && learning.activityHistory.size() <= 100
+        && engagement is map
+        && engagement.get('sessionHistory', []) is list
+        && engagement.get('sessionHistory', []).size() <= 50
+        && learning.settings is map;
+    }
+
+    function validOptionalLearningData(data) {
+      return !data.keys().hasAny(['learningData'])
+        || validLearningPayload(data.learningData);
+    }
+
+    function validOptionalProgressContext(data) {
+      let context = data.get('progressContext', {});
+      return !data.keys().hasAny(['progressContext'])
+        || (
+          context is map
+          && context.keys().hasAll(['token', 'classroomCode'])
+          && context.keys().hasOnly(['token', 'classroomCode'])
+          && context.token is string
+          && context.token.matches('^[0-9a-f]{32}$')
+          && context.classroomCode is string
+          && (
+            context.classroomCode == ''
+            || context.classroomCode.matches('^[A-Za-z0-9]{6}$')
+          )
+        );
+    }
+
+    function validUserDocument(data) {
+      return data.keys().hasAll(['email', 'updatedAt'])
+        && data.keys().hasOnly([
+          'email',
+          'provider',
+          'createdAt',
+          'lastLoginAt',
+          'updatedAt',
+          'progress',
+          'learningData',
+          'progressContext',
+          'progressResetAt'
+        ])
+        && emailMatchesAuthenticatedUser(data)
+        && data.updatedAt is timestamp
+        && data.get('provider', 'password') == 'password'
+        && data.get('createdAt', request.time) is timestamp
+        && data.get('lastLoginAt', request.time) is timestamp
+        && data.get('progressResetAt', request.time) is timestamp
+        && data.get('progress', {}) is map
+        && data.get('progress', {}).size() <= 64
+        && validOptionalLearningData(data)
+        && validOptionalProgressContext(data);
+    }
+
+    function validCreateTimestamps(data) {
+      return data.updatedAt == request.time
+        && data.get('createdAt', request.time) == request.time
+        && data.get('lastLoginAt', request.time) == request.time
+        && data.get('progressResetAt', request.time) == request.time;
+    }
+
+    function validUserUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly([
+          'lastLoginAt',
+          'updatedAt',
+          'progress',
+          'learningData',
+          'progressContext',
+          'progressResetAt'
+        ])
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.updatedAt == request.time
+        && (!changed.hasAny(['lastLoginAt']) || request.resource.data.lastLoginAt == request.time)
+        && (!changed.hasAny(['progressResetAt']) || request.resource.data.progressResetAt == request.time);
+    }
+
+    function validActivity(data, activityId) {
+      return data.keys().hasAll([
+          'id',
+          'title',
+          'type',
+          'timestamp',
+          'email',
+          'recordedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'title',
+          'type',
+          'score',
+          'maxScore',
+          'timestamp',
+          'chapter',
+          'stageId',
+          'durationSeconds',
+          'details',
+          'email',
+          'recordedAt'
+        ])
+        && data.id is string
+        && data.id == activityId
+        && data.id.size() > 0
+        && data.id.size() <= 128
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 200
+        && data.type in ['theory', 'practice', 'quiz', 'test']
+        && data.timestamp is int
+        && data.timestamp > 0
+        && emailMatchesAuthenticatedUser(data)
+        && data.recordedAt == request.time
+        && data.get('score', 0) is number
+        && data.get('score', 0) >= 0
+        && data.get('score', 0) <= 100
+        && data.get('maxScore', 1) is number
+        && data.get('maxScore', 1) > 0
+        && data.get('maxScore', 1) <= 100
+        && data.get('score', 0) <= data.get('maxScore', 100)
+        && data.get('chapter', 1) is int
+        && data.get('chapter', 1) >= 1
+        && data.get('chapter', 1) <= 3
+        && data.get('stageId', '') is string
+        && data.get('stageId', '').size() <= 100
+        && data.get('durationSeconds', 0) is number
+        && data.get('durationSeconds', 0) >= 0
+        && data.get('durationSeconds', 0) <= 86400
+        && data.get('details', {}) is map
+        && data.get('details', {}).size() <= 20;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && validUserDocument(request.resource.data)
+        && validCreateTimestamps(request.resource.data);
+
+      allow update: if isOwner(userId)
+        && validUserDocument(request.resource.data)
+        && validUserUpdate();
+
+      allow delete: if isOwner(userId);
+
+      match /activities/{activityId} {
+        allow get, list: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validActivity(request.resource.data, activityId);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Allow only the individual lookups needed to open a learner session.
+    // There are no teachers, developer privileges, shared rooms or media writes.
+    match /developerAccess/{developerEmail} {
+      allow get: if signedIn() && request.auth.token.email == developerEmail;
+    }
+    match /teacherAccounts/{userId} {
+      allow get: if isOwner(userId);
+    }
+    match /classroomMemberships/{userId} {
+      allow get: if isOwner(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

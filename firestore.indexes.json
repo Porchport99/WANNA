@@ -1,0 +1,76 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "classrooms",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "teacherUid", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "classroomMemberships",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "teacherUid", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "classroomMemberships",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "teacherUid", "order": "ASCENDING" },
+        { "fieldPath": "classroomCode", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "classroomMemberships",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "teacherUid", "order": "ASCENDING" },
+        { "fieldPath": "classroomCode", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "joinedAt", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "users",
+      "fieldPath": "progress",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "users",
+      "fieldPath": "learningData",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "users",
+      "fieldPath": "progressContext",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "activities",
+      "fieldPath": "details",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "classrooms",
+      "fieldPath": "learningPlan",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "classroomMemberships",
+      "fieldPath": "learningData",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "classroomMemberships",
+      "fieldPath": "sessionHistory",
+      "indexes": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Cite the source snapshot, with all three authors in the supplied order.
+cff-version: 1.2.0
+message: "Please cite all three developers of the 2026 WANNA project and identify the software version used."
+type: software
+repository-code: "https://github.com/Porchport99/WANNA"
+title: "WANNA: Thai Dance Learning Media Using Motion Detection Technology"
+version: "1.0.0-rc.1"
+authors:
+  - given-names: "ณัฐภัทร"
+    family-names: "ขันแก้วน่าน"
+    affiliation: "The Prince Royal’s College, Chiang Mai, Thailand"
+  - given-names: "ชิษณุพงศ์"
+    family-names: "โรจนเสาวภาคย์"
+    affiliation: "The Prince Royal’s College, Chiang Mai, Thailand"
+  - given-names: "ธีทัต"
+    family-names: "ธรรมาธิติกุล"
+    affiliation: "The Prince Royal’s College, Chiang Mai, Thailand"
+license: AGPL-3.0-only
+abstract: >-
+  WANNA is a 2026 student research project from Chiang Mai, Thailand.
+  The software pairs Thai classical dance lessons with browser-based pose and
+  hand tracking. This preservation edition includes local exercises, motion
+  analysis and synthetic examples. The original neural network weights,
+  participant records, reference movements and licensed media are excluded.
+  The licence refers to the original software code.
+keywords:
+  - Thai classical dance
+  - computer vision
+  - hand tracking
+  - pose estimation
+  - dynamic time warping
+  - educational technology
+  - digital cultural preservation
+  - research software

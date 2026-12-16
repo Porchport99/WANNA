@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 76" width="322" height="76">
+  <g transform="translate(0 1) scale(.36)"><g stroke="#f4cc80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 16C90 47 55 59 100 139C145 59 110 47 100 16Z" fill="#e4b35e" fill-opacity=".12"/>
+    <path d="M100 50Q80 83 100 108Q120 83 100 50Z" fill="#f4cc80"/>
+    <path d="M100 152Q46 133 39 57Q73 74 76 98M100 152Q154 133 161 57Q127 74 124 98"/>
+    <path d="M100 160Q38 162 13 100Q54 101 61 128M100 160Q162 162 187 100Q146 101 139 128"/>
+    <path d="M55 169Q100 186 145 169M80 185Q100 191 120 185"/>
+    <g fill="#f4cc80"><circle cx="39" cy="57" r="4"/><circle cx="161" cy="57" r="4"/><circle cx="100" cy="16" r="4"/><circle cx="100" cy="157" r="5"/></g>
+  </g></g><text x="88" y="58" fill="#ffe5a7" font-family="Georgia, serif" font-size="59" letter-spacing="3">WANNA</text>
+</svg>

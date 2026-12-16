@@ -1,0 +1,35 @@
+{
+  "title": "WANNA: Thai Dance Learning Media Using Motion Detection Technology",
+  "resource_type": "software",
+  "creators": [
+    {
+      "given_name": "ณัฐภัทร",
+      "family_name": "ขันแก้วน่าน",
+      "affiliation": "The Prince Royal’s College, Chiang Mai, Thailand"
+    },
+    {
+      "given_name": "ชิษณุพงศ์",
+      "family_name": "โรจนเสาวภาคย์",
+      "affiliation": "The Prince Royal’s College, Chiang Mai, Thailand"
+    },
+    {
+      "given_name": "ธีทัต",
+      "family_name": "ธรรมาธิติกุล",
+      "affiliation": "The Prince Royal’s College, Chiang Mai, Thailand"
+    }
+  ],
+  "description": "A preservation edition of the WANNA Thai classical dance learning application with three learner modules, local quizzes, motion analysis and optional camera practice.",
+  "funding_acknowledgement": [
+    "โครงการ วันนา : สื่อการสอนการร่ายรำนาฏศิลป์ผ่านเทคโนโลยีการตรวจจับการเคลื่อนไหวด้วยปัญญาประดิษฐ์ ได้รับทุนอุดหนุนการทำกิจกรรมส่งเสริมและสนับสนุนการวิจัยและนวัตกรรมจากสำนักงานการวิจัยแห่งชาติ และสำนักงานพัฒนาวิทยาศาสตร์และเทคโนโลยีแห่งชาติ",
+    "This research and innovation activity is funded by National Research Council of Thailand (NRCT) and National Science and Technology Development Agency (NSTDA)."
+  ],
+  "version": "1.0.0-rc.1",
+  "original_code_license": "AGPL-3.0-only",
+  "keywords": [
+    "Thai classical dance",
+    "research software",
+    "education",
+    "pose estimation"
+  ],
+  "software_repository": "https://github.com/Porchport99/WANNA"
+}

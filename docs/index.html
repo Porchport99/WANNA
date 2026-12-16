@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WANNA is a Thai classical dance learning project from Chiang Mai, Thailand. Explore the student research, motion analysis, limitations and public report.">
+  <meta name="theme-color" content="#181125">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" type="image/svg+xml" href="media/emblem.svg">
+  <link rel="stylesheet" href="showcase.css">
+  <script src="showcase.js" defer></script>
+  <title>WANNA — Thai classical dance and computer vision</title>
+</head>
+<body id="top">
+<a class="skip" href="#overview"><span data-en>Skip to content</span><span data-th lang="th">ข้ามไปที่เนื้อหา</span></a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" aria-label="WANNA" href="#top"><img width="40" height="40" alt="" src="media/emblem.svg">WANNA</a>
+    <nav aria-label="Sections">
+      <a href="#course"><span data-en>Learning</span><span data-th lang="th">บทเรียน</span></a>
+      <a href="#technology"><span data-en>Technology</span><span data-th lang="th">เทคโนโลยี</span></a>
+      <a href="#pilot"><span data-en>Evaluation</span><span data-th lang="th">ผลประเมิน</span></a>
+      <a href="#team"><span data-en>Team</span><span data-th lang="th">ทีมพัฒนา</span></a>
+    </nav>
+    <div class="tools">
+      <button class="locale" hidden id="language" type="button" title="Switch language"><span data-en lang="th">ไทย</span><span data-th lang="en">EN</span></button>
+      <a class="nav-link" href="#publication"><span data-en>Research files</span><span data-th lang="th">เอกสาร</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="overview">
+<div class="dark intro">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <div class="overline"><i></i><span data-en>Student research &nbsp; / &nbsp; Chiang Mai, Thailand</span><span data-th lang="th">งานวิจัยนักเรียน &nbsp; / &nbsp; เชียงใหม่ ประเทศไทย</span></div>
+      <h1>WANNA<span lang="th">วันนา</span></h1>
+      <p class="tagline"><span data-en>Preserving Culture Through Code.</span><span data-th lang="th">สืบสานนาฏศิลป์ไทยผ่านโค้ด</span></p>
+      <p class="lead"><span data-en>A Thai classical dance course that uses computer vision to guide learners as they practise arm positions, hand gestures and movement.</span><span data-th lang="th">สื่อการเรียนรู้นาฏศิลป์ไทยที่ใช้คอมพิวเตอร์วิทัศน์ช่วยให้ผู้เรียนฝึกตั้งวง จีบ และทบทวนการเคลื่อนไหวด้วยตนเอง</span></p>
+      <div class="actions">
+        <a class="button" href="report/wanna-research-report.pdf"><span data-en>Read the report</span><span data-th lang="th">อ่านรายงาน</span> <span>PDF</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+        <a class="text-link" href="#screens"><span data-en>See the software</span><span data-th lang="th">ดูหน้าจอจริง</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="media/dance.svg" width="600" height="600" alt="" fetchpriority="high"></figure>
+  </div>
+  <div class="wrap award">
+    <div class="medal" aria-hidden="true"><svg viewBox="0 0 54 54" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M18 30L9 49L18 46L23 53L29 37M36 30L45 49L36 46L31 53L25 37"/><circle cx="27" cy="20" r="17"/><circle cx="27" cy="20" r="13" opacity=".7"/><path d="M27 10l3 7 7 1-6 5 2 8-6-4-6 4 2-8-6-5 7-1Z"/></svg></div>
+    <div><strong><span data-en>Second Place · National level</span><span data-th lang="th">รางวัลที่ 2 ระดับประเทศ</span></strong><p><span data-en>28th National Software Contest · Student division</span><span data-th lang="th">การแข่งขันพัฒนาโปรแกรมคอมพิวเตอร์แห่งประเทศไทย ครั้งที่ 28 ระดับนักเรียน</span></p></div>
+    <div class="award-meta"><b>NSC 2026</b><span>28P22N00592</span></div>
+    <div class="award-category"><span lang="th">โปรแกรมเพื่อส่งเสริมทักษะการเรียนรู้</span><small><span data-en>Learning Skills Enhancement Program · English translation</span><span data-th lang="th">หมวดการแข่งขันที่ 22</span></small></div>
+  </div>
+</div>
+<section class="paper" id="course">
+  <div class="wrap">
+    <div class="split">
+      <div><div class="overline">01 &nbsp; / &nbsp; <span data-en>The course</span><span data-th lang="th">บทเรียน</span></div>
+      <h2><span data-en>Feedback between lessons</span><span data-th lang="th">ฝึกต่อได้หลังเลิกเรียน</span></h2></div>
+      <div class="copy"><p><span data-en>A video can show the curve of an arm. It cannot tell a learner that their own wrist has dropped. WANNA gives learners aged 13 and over a way to practise between classes and bring questions back to a teacher.</span><span data-th lang="th">วิดีโอช่วยให้เห็นแนววงแขนที่ครูสาธิต แต่ผู้เรียนอาจไม่รู้ว่าข้อมือของตนยังต่ำเกินไป วันนาจึงออกแบบให้ผู้เรียนอายุ 13 ปีขึ้นไปได้ฝึกระหว่างคาบเรียนและนำข้อสงสัยกลับไปถามครู</span></p>
+      <p><span data-en>The original course used short videos, stories, games and camera exercises. The study edition keeps the quizzes, instructions, progress view and optional camera practice.</span><span data-th lang="th">ต้นแบบเดิมใช้วิดีโอสั้น เรื่องราว เกม และการฝึกกับกล้อง ฉบับศึกษาคงแบบทดสอบ คำอธิบายท่ารำ การติดตามผล และตัวเลือกฝึกด้วยกล้องไว้</span></p></div>
+    </div>
+    <ol class="modules">
+      <li><span>01</span><h3 lang="th">ตั้งวง</h3><h4>Tang Wong</h4><p><span data-en>Practise a curved arm at three heights. Watch the relationship between the wrist and elbow.</span><span data-th lang="th">ฝึกตั้งวงบน วงกลาง และวงล่าง สังเกตความสัมพันธ์ของข้อมือกับข้อศอก</span></p></li>
+      <li><span>02</span><h3 lang="th">ดนตรีและจีบ</h3><h4>Music &amp; Jeeb</h4><p><span data-en>Explore five hand shapes, fingertip placement and the direction of the wrist.</span><span data-th lang="th">ทบทวนเรื่องจังหวะ ฝึกจีบห้าท่า สังเกตตำแหน่งปลายนิ้วและทิศทางของข้อมือ</span></p></li>
+      <li><span>03</span><h3 lang="th">ดวงจันทร์ขวัญฟ้า</h3><h4>Duang Chan Khwan Fa</h4><p><span data-en>Study the gestures in a song. The code preserves a way to compare movements over time.</span><span data-th lang="th">ศึกษาท่ารำประกอบเพลง และดูวิธีเทียบลำดับการเคลื่อนไหวจากซอร์สโค้ด</span></p></li>
+    </ol>
+    <div class="gallery" id="screens">
+      <div class="gallery-head">
+        <h3><span data-en>Inside the study edition</span><span data-th lang="th">หน้าจอฉบับศึกษา</span></h3>
+        <div class="switcher" aria-label="Screenshots">
+          <a href="#screen-0" data-view="0"><span data-en>Learning path</span><span data-th lang="th">เส้นทาง</span></a><a href="#screen-1" data-view="1"><span data-en>Glossary</span><span data-th lang="th">คำศัพท์</span></a><a href="#screen-2" data-view="2"><span data-en>Quiz</span><span data-th lang="th">แบบทดสอบ</span></a>
+        </div>
+      </div>
+      <div class="stage">
+        <figure id="screen-0"><a href="media/learning-path.png"><img src="media/learning-path.png" width="1440" height="972" loading="lazy" alt="Learning path for the first module"></a></figure><figure id="screen-1"><a href="media/glossary.png"><img src="media/glossary.png" width="1440" height="972" loading="lazy" alt="Thai instructions for the upper Tang Wong gesture"></a></figure><figure id="screen-2"><a href="media/quiz.png"><img src="media/quiz.png" width="1440" height="972" loading="lazy" alt="Text question from the Thai pre-test"></a></figure>
+      </div>
+      <div class="caption"><p aria-live="polite" id="screen-note"><span data-en>Captured from the running local edition with replacement artwork and no participant records. Select an image to view it at full size.</span><span data-th lang="th">ภาพจากหน้าเว็บที่ใช้งานจริงในเครื่อง ใช้ภาพประกอบใหม่ ไม่มีข้อมูลผู้ทดลอง คลิกภาพเพื่อดูขนาดเต็ม</span></p>
+      <a class="text-link" rel="noreferrer" href="https://wanna-thai-dance.pages.dev/"><span data-en>Original website</span><span data-th lang="th">เว็บไซต์เดิม</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+      <p class="small"><span data-en>The original site is a separate deployment with its own account and data settings.</span><span data-th lang="th">เว็บไซต์เดิมเป็นอีกระบบหนึ่ง การเข้าบัญชีและการจัดการข้อมูลอาจแตกต่างจากฉบับศึกษา</span></p>
+    </div>
+  </div>
+</section>
+<section class="dark tech" id="technology">
+  <div class="wrap split">
+    <div>
+      <div class="overline">02 &nbsp; / &nbsp; <span data-en>Motion analysis</span><span data-th lang="th">การวิเคราะห์การเคลื่อนไหว</span></div>
+      <h2><span data-en>What the camera measures</span><span data-th lang="th">กล้องวัดอะไรได้บ้าง</span></h2>
+      <p><span data-en>A single gesture calls for a different calculation from a dance performed to music. WANNA combines geometry for a held pose with dynamic time warping for movement sequences.</span><span data-th lang="th">การฝึกค้างท่าและการรำตามเพลงใช้วิธีคำนวณต่างกัน วันนาวัดรูปท่าด้วยเรขาคณิต และใช้ Dynamic Time Warping เพื่อเทียบลำดับท่ารำที่ความเร็วต่างกัน</span></p>
+      <p class="warning"><span data-en>Automatic checks can miss an error or flag a valid variation. Use the cues for practice and ask a teacher when in doubt.</span><span data-th lang="th">การตรวจท่ารำยังไม่แม่นยำทั้งหมด ระบบอาจมองข้ามข้อผิดพลาดหรือทักท่าที่ถูกต้องได้ ใช้คำแนะนำประกอบการฝึกและสอบถามครูเมื่อสงสัย</span></p>
+    </div>
+    <div>
+      <ol class="pipeline">
+        <li><h3><span data-en>Find the landmarks</span><span data-th lang="th">ตรวจจุดสำคัญ</span></h3><p><span data-en>After the learner starts the camera, MediaPipe estimates 33 body points and up to 21 points on each hand in the browser.</span><span data-th lang="th">เมื่อผู้เรียนเลือกเปิดกล้อง MediaPipe ประเมินตำแหน่งร่างกาย 33 จุด และมือข้างละ 21 จุดในเบราว์เซอร์</span></p></li>
+        <li><h3><span data-en>Measure a gesture</span><span data-th lang="th">วัดรูปท่า</span></h3><p><span data-en>Elbow angles, wrist height and finger positions inform the on-screen cues. Two hands contribute up to 126 coordinate components.</span><span data-th lang="th">ระบบพิจารณามุมข้อศอก ระดับข้อมือ และตำแหน่งนิ้ว เพื่อแสดงคำแนะนำบนหน้าจอ พิกัดมือสองข้างรวมกันได้ 126 องค์ประกอบ</span></p></li>
+        <li><h3><span data-en>Compare a sequence</span><span data-th lang="th">เทียบลำดับท่ารำ</span></h3><p><span data-en>The song code aligns 14 joint-angle channels, or eight for the upper body. Synthetic samples replace private references in the tests.</span><span data-th lang="th">โค้ดเทียบเพลงใช้มุมข้อต่อ 14 ค่า หรือ 8 ค่าเมื่อดูเฉพาะช่วงบน การทดสอบโค้ดใช้ข้อมูลจำลองแทนข้อมูลท่ารำของผู้สาธิต</span></p></li>
+      </ol>
+      <details><summary><span data-en>Why the neural model is separate</span><span data-th lang="th">เหตุใดจึงแยกโมเดลออกจากชุดโค้ด</span></summary>
+        <p><span data-en>The saved Keras network combines 29 and 129 input values, then uses layers of 256, 128 and 64 units to estimate eight corrections. The API constructs a single 202-value vector. Without the original encoding and scaling, inference cannot be reproduced reliably. The local Flask example uses geometry.</span><span data-th lang="th">โมเดล Keras ที่พบรับข้อมูล 29 และ 129 ค่า แล้วผ่านชั้นคำนวณ 256, 128 และ 64 หน่วย เพื่อคาดค่าปรับแก้แปดค่า ส่วน API สร้างข้อมูลชุดเดียว 202 ค่า จึงยังใช้งานแทนกันไม่ได้หากไม่ทราบวิธีเข้ารหัสและปรับสเกลเดิม ตัวอย่าง Flask ในเครื่องใช้เรขาคณิต</span></p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="paper" id="pilot">
+  <div class="wrap">
+    <div class="split">
+      <div><div class="overline">03 &nbsp; / &nbsp; <span data-en>Preliminary evaluation</span><span data-th lang="th">ผลประเมินเบื้องต้น</span></div>
+        <h2><span data-en>What learners reported</span><span data-th lang="th">เสียงจากผู้เรียน</span></h2>
+        <p><span data-en>Twenty lower-secondary students at The Prince Royal’s College rated the original prototype. This small, single-school pilot describes their experience. It cannot measure AI accuracy or establish that the software caused a change in interest.</span><span data-th lang="th">นักเรียนมัธยมศึกษาตอนต้นโรงเรียนปรินส์รอยแยลส์วิทยาลัย 20 คนประเมินต้นแบบเดิม ผลจากกลุ่มเล็กในโรงเรียนเดียวสะท้อนประสบการณ์ของผู้เรียน จึงใช้สรุปความแม่นยำของ AI หรือยืนยันว่าระบบเป็นสาเหตุให้ความสนใจเพิ่มขึ้นไม่ได้</span></p>
+      </div>
+      <figure class="ratings">
+        <figcaption><span data-en>Interest in Thai classical dance</span><span data-th lang="th">ความสนใจในการเรียนนาฏศิลป์ไทย</span></figcaption>
+        <p><span data-en>Share reporting high or highest interest · n = 20</span><span data-th lang="th">ผู้ที่สนใจระดับมากถึงมากที่สุด · 20 คน</span></p>
+        <div class="bar"><span><span data-en>Before</span><span data-th lang="th">ก่อนใช้</span></span><div class="track"><i class="before"></i></div><b>25%</b></div>
+        <div class="bar"><span><span data-en>After</span><span data-th lang="th">หลังใช้</span></span><div class="track"><i class="after"></i></div><b>90%</b></div>
+        <p class="delta"><span data-en>An increase of <strong>65 percentage points</strong></span><span data-th lang="th">เพิ่มขึ้น <strong>65 จุดร้อยละ</strong></span></p>
+      </figure>
+    </div>
+    <div class="results">
+      <div><strong>100%</strong><p><span data-en>rated satisfaction high or highest</span><span data-th lang="th">พึงพอใจระดับมากถึงมากที่สุด</span><small><span data-en>80% highest · 20% high</span><span data-th lang="th">มากที่สุด 80% · มาก 20%</span></small></p></div>
+      <div><strong>95%</strong><p><span data-en>rated ease of use high or highest</span><span data-th lang="th">ให้คะแนนความสะดวกระดับมากถึงมากที่สุด</span><small><span data-en>35% highest · 60% high</span><span data-th lang="th">มากที่สุด 35% · มาก 60%</span></small></p></div>
+    </div>
+    <p class="small"><span data-en>Source · 2026 final project report, 87 pages, printed p. 56 (PDF p. 69). The study edition has not been evaluated separately with learners. No peer review is claimed.</span><span data-th lang="th">อ้างอิงจากรายงานหลัก 87 หน้า ส่วนผลการทดสอบ หน้า 56 ตามเลขหน้าพิมพ์ (หน้า 69 ของ PDF) ยังไม่ได้ทดลองฉบับศึกษากับผู้เรียนแยกต่างหาก และไม่ได้อ้างว่าผ่านการประเมินเพื่อตีพิมพ์</span></p>
+  </div>
+</section>
+<section class="cream" id="team">
+  <div class="wrap split">
+    <div><div class="overline">04 &nbsp; / &nbsp; <span data-en>Original team</span><span data-th lang="th">คณะผู้พัฒนา</span></div><h2><span data-en>Three student developers</span><span data-th lang="th">ผู้พัฒนาร่วมสามคน</span></h2>
+      <p><span data-en>The Prince Royal’s College, Chiang Mai, Thailand</span><span data-th lang="th">โรงเรียนปรินส์รอยแยลส์วิทยาลัย จังหวัดเชียงใหม่ ประเทศไทย</span></p>
+    </div>
+    <ul class="people" lang="th"><li>ณัฐภัทร ขันแก้วน่าน</li><li>ชิษณุพงศ์ โรจนเสาวภาคย์</li><li>ธีทัต ธรรมาธิติกุล</li></ul>
+    <div class="acknowledge">
+      <h3><span data-en>Advisers and contributors</span><span data-th lang="th">ผู้แนะนำและผู้สนับสนุน</span></h3>
+      <p><span data-en>The project adviser guided the work. A Thai classical dance teacher advised the team on content and reference collection. We thank the Performing Arts Academy at The Prince Royal’s College, the technology talent programme teachers, the school, students and volunteers for their support.</span><span data-th lang="th">ขอบคุณผู้แนะนำโครงการและครูผู้สอนนาฏศิลป์ไทยที่แนะนำด้านเนื้อหาและการเก็บข้อมูลท่ารำต้นแบบ ตลอดจน Performing Arts Academy โรงเรียนปรินส์รอยแยลส์วิทยาลัย คณะอาจารย์โครงการส่งเสริมอัจฉริยภาพผู้เรียนด้านเทคโนโลยี โรงเรียนปรินส์รอยแยลส์วิทยาลัย และนักเรียนกับอาสาสมัครทุกคน</span></p>
+    </div>
+    <div class="funding"><h3><span data-en>Research funding</span><span data-th lang="th">แหล่งทุน</span></h3>
+      <p lang="th">โครงการ วันนา : สื่อการสอนการร่ายรำนาฏศิลป์ผ่านเทคโนโลยีการตรวจจับการเคลื่อนไหวด้วยปัญญาประดิษฐ์ ได้รับทุนอุดหนุนการทำกิจกรรมส่งเสริมและสนับสนุนการวิจัยและนวัตกรรมจากสำนักงานการวิจัยแห่งชาติ และสำนักงานพัฒนาวิทยาศาสตร์และเทคโนโลยีแห่งชาติ</p>
+      <p lang="en">This research and innovation activity is funded by National Research Council of Thailand (NRCT) and National Science and Technology Development Agency (NSTDA).</p></div>
+  </div>
+</section>
+<section class="dark publication" id="publication">
+  <div class="wrap">
+    <div class="overline">05 &nbsp; / &nbsp; <span data-en>Research files</span><span data-th lang="th">เอกสารและซอร์สโค้ด</span></div>
+    <div class="split">
+      <div>
+        <h2><span data-en>Study and cite WANNA</span><span data-th lang="th">ศึกษาและอ้างอิงวันนา</span></h2>
+        <a class="document" href="report/wanna-research-report.pdf" download><span><span data-en>Download report</span><span data-th lang="th">ดาวน์โหลดรายงาน</span> <small>PDF · <span data-en>7 pages</span><span data-th lang="th">7 หน้า</span></small></span><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+        <a class="document" id="source-link" href="../README.md"><span><span data-en>Source guide</span><span data-th lang="th">คู่มือซอร์สโค้ด</span> <small>README.md</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+        <p class="small"><span data-en>The study package includes code and synthetic examples. The original videos, recordings, data and trained weights remain private.</span><span data-th lang="th">ชุดศึกษามีโค้ดและข้อมูลตัวอย่างจำลอง ทีมเก็บวิดีโอ เสียง ข้อมูลต้นแบบ และน้ำหนักโมเดลไว้นอกคลัง</span></p>
+      </div>
+      <div class="cite">
+        <h3><span data-en>Software citation</span><span data-th lang="th">การอ้างอิงซอฟต์แวร์</span></h3>
+        <p id="cite-text" lang="en">ณัฐภัทร ขันแก้วน่าน, ชิษณุพงศ์ โรจนเสาวภาคย์, ธีทัต ธรรมาธิติกุล (2026). <i>WANNA: Thai Dance Learning Media Using Motion Detection Technology.</i> Version 1.0.0-rc.1 [Research software]. The Prince Royal’s College, Chiang Mai, Thailand.</p>
+        <button type="button" id="copy" class="text-link" hidden><span data-en>Copy citation</span><span data-th lang="th">คัดลอกคำอ้างอิง</span> <span aria-hidden="true">⧉</span></button><span role="status" id="copied"></span>
+        <p class="small"><span data-en>No DOI has been issued for this edition. Cite the software and the abridged report separately.</span><span data-th lang="th">ฉบับนี้ยังไม่มี DOI โปรดอ้างอิงซอฟต์แวร์และรายงานฉบับย่อแยกจากกัน</span></p>
+      </div>
+    </div>
+    <div class="endnote">
+      <p><b><span data-en>Research Project Completed — Limited Maintenance</span><span data-th lang="th">โครงการวิจัยเสร็จสิ้นแล้ว · ดูแลเฉพาะบางส่วน</span></b><br><span data-en>No active feature development is planned. Replies and fixes may be limited.</span><span data-th lang="th">ไม่มีแผนพัฒนาฟีเจอร์อย่างต่อเนื่อง การตอบคำถามและแก้ไขข้อผิดพลาดอาจมีข้อจำกัด</span></p>
+      <p><b><span data-en>Original code · AGPL-3.0-only</span><span data-th lang="th">โค้ดต้นฉบับ · AGPL-3.0-only</span></b><br><span data-en>Separate rights apply to the report, artwork, data, models and third-party materials.</span><span data-th lang="th">เอกสาร ภาพประกอบ ข้อมูล โมเดล และสื่อของบุคคลภายนอกมีสิทธิ์แยกจากโค้ด</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Technology for Education. Innovation for Culture.</span><a href="#top"><span data-en>Back to top</span><span data-th lang="th">กลับขึ้นด้านบน</span> ↑</a></div></footer>
+</body>
+</html>
